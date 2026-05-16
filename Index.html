@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direktori Katolik — Uskup & Orang Kudus</title>
+    <meta name="description" content="Direktori lengkap uskup dan orang kudus Gereja Katolik seluruh dunia">
+    <link rel="stylesheet" href="Styles.css">
+</head>
+
+<body>
+
+    <!-- ======================================================
+     NAVBAR
+     ====================================================== -->
+    <nav class="navbar">
+        <div class="navbar-brand" onclick="showPage('homePage')" style="cursor:pointer">
+            <div class="navbar-logo">
+                <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20" stroke="none"/><path d="M12 2v20M2 12h20" stroke-width="2.5" stroke-linecap="round" fill="none" stroke="#E8B84B"/></svg>
+            </div>
+            <div>
+                <div class="navbar-title">Direktori Katolik</div>
+                <div class="navbar-subtitle">Uskup &amp; Orang Kudus</div>
+            </div>
+        </div>
+        <div class="navbar-right">
+            <div id="adminModeIndicator" style="display:none;align-items:center;gap:8px">
+                <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--gold);letter-spacing:0.1em">ADMIN MODE</span>
+                <button class="btn btn-secondary" style="padding:6px 14px;font-size:0.78rem" onclick="logoutAdmin()">Keluar</button>
+            </div>
+            <button class="btn-admin" onclick="openModal('authModal')">
+      <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:white;fill:none;stroke-width:2;display:inline;margin-right:5px"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Admin
+    </button>
+        </div>
+    </nav>
+
+    <!-- ======================================================
+     HOME PAGE
+     ====================================================== -->
+    <div id="homePage" class="page active">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-eyebrow">Gereja Katolik Universal</div>
+            <h1>Direktori <em>Uskup</em><br>&amp; Orang Kudus</h1>
+            <p>Temukan profil lengkap para uskup dan orang kudus Gereja Katolik dari seluruh penjuru dunia.</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-num" id="statCountries">0</div>
+                    <div class="hero-stat-label">Negara</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num" id="statDioceses">0</div>
+                    <div class="hero-stat-label">Keuskupan</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num" id="statBishops">0</div>
+                    <div class="hero-stat-label">Uskup</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num" id="statSaints">0</div>
+                    <div class="hero-stat-label">Orang Kudus</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin bar -->
+        <div id="homeAdminPanel" class="admin-panel" style="display:none">
+            <!-- shown via JS if admin -->
+        </div>
+
+        <!-- Search -->
+        <div class="search-wrap">
+            <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" style="stroke-width:2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="Cari negara...">
+            </div>
+            <select id="continentFilter" class="filter-select">
+      <option value="">Semua Benua</option>
+      <option>Asia</option>
+      <option>Eropa</option>
+      <option>Amerika</option>
+      <option>Afrika</option>
+      <option>Oseania</option>
+    </select>
+            <button class="btn btn-gold" id="homeAddCountryBtn" style="display:none" onclick="openAddCountry()">
+      <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:var(--navy);fill:none;stroke-width:2"><path d="M12 5v14M5 12h14"/></svg>
+      Tambah Negara
+    </button>
+        </div>
+
+        <!-- Country list -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">Jelajahi <span>Dunia</span></div>
+                <div class="section-count" id="countryCount">0 negara</div>
+            </div>
+            <div class="cards-grid" id="countryList"></div>
+        </section>
+    </div>
+
+    <!-- ======================================================
+     COUNTRY PAGE
+     ====================================================== -->
+    <div id="countryPage" class="page">
+        <div id="countryBreadcrumb" class="breadcrumb"></div>
+
+        <!-- Admin panel -->
+        <div id="countryAdminPanel" class="admin-panel">
+            <div class="admin-badge">Mode Admin Aktif</div>
+            <div class="admin-actions">
+                <button class="btn btn-gold" id="editCountryBtn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--navy);fill:none;stroke-width:1.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit Negara
+      </button>
+                <button class="btn btn-primary" id="addDioceseBtn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2"><path d="M12 5v14M5 12h14"/></svg>
+        Tambah Keuskupan
+      </button>
+            </div>
+        </div>
+
+        <!-- Profile hero -->
+        <div class="profile-hero">
+            <div class="profile-photo-wrap" id="countryPhotoEl"></div>
+            <div class="profile-info">
+                <div class="profile-role">Negara</div>
+                <div class="profile-name" id="countryNameEl"></div>
+                <div class="profile-tags">
+                    <span class="tag tag-gold" id="countryFlagEl"></span>
+                    <span class="tag tag-sage">Ibu Kota: <span id="countryCapitalEl"></span></span>
+                    <span class="tag tag-rose" id="countryContinentEl"></span>
+                </div>
+                <div class="profile-desc" id="countryDescEl"></div>
+            </div>
+        </div>
+
+        <!-- Diocese list -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-title">Daftar <span>Keuskupan</span></div>
+                <div class="section-count" id="dioceseCount"></div>
+            </div>
+            <div class="cards-grid" id="dioceseList"></div>
+        </section>
+
+        <button class="back-btn" onclick="showPage('homePage')">
+    <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Kembali ke Beranda
+  </button>
+    </div>
+
+    <!-- ======================================================
+     DIOCESE PAGE
+     ====================================================== -->
+    <div id="diocesePage" class="page">
+        <div id="dioceseBreadcrumb" class="breadcrumb"></div>
+
+        <!-- Admin panel -->
+        <div id="dioceseAdminPanel" class="admin-panel">
+            <div class="admin-badge">Mode Admin Aktif</div>
+            <div class="admin-actions">
+                <button class="btn btn-gold" id="editDioceseBtn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--navy);fill:none;stroke-width:1.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit Keuskupan
+      </button>
+                <button class="btn btn-primary" id="addBishopBtn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2"><path d="M12 5v14M5 12h14"/></svg>
+        Tambah Uskup
+      </button>
+                <button class="btn btn-primary" id="addSaintBtn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2"><path d="M12 5v14M5 12h14"/></svg>
+        Tambah Orang Kudus
+      </button>
+                <button class="btn btn-danger" id="deleteDioceseBtn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:1.5"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        Hapus Keuskupan
+      </button>
+            </div>
+        </div>
+
+        <!-- Profile hero -->
+        <div class="profile-hero">
+            <div class="profile-photo-wrap" id="diocesePhotoEl"></div>
+            <div class="profile-info">
+                <div class="profile-role">Keuskupan</div>
+                <div class="profile-name" id="dioceseNameEl"></div>
+                <div class="profile-tags">
+                    <span class="tag tag-gold" id="dioceseRiteEl"></span>
+                    <span class="tag tag-sage" id="dioceseCountryEl"></span>
+                </div>
+                <div class="profile-desc" id="dioceseDescEl"></div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="bishops">
+      Para Uskup <span class="tab-count" id="bishopTabCount">0</span>
+    </button>
+            <button class="tab-btn" data-tab="saints">
+      Orang Kudus <span class="tab-count" id="saintTabCount">0</span>
+    </button>
+        </div>
+
+        <section class="section">
+            <div id="bishopsTab" class="tab-content active">
+                <div id="bishopList"></div>
+            </div>
+            <div id="saintsTab" class="tab-content">
+                <div id="saintList"></div>
+            </div>
+        </section>
+
+        <button class="back-btn" id="dioceseBackBtn" onclick="goToCountry(AppState.currentCountryId)">
+    <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Kembali ke Negara
+  </button>
+    </div>
+
+    <!-- ======================================================
+     BISHOP PROFILE PAGE
+     ====================================================== -->
+    <div id="bishopPage" class="page">
+        <div id="bishopBreadcrumb" class="breadcrumb"></div>
+
+        <div id="bishopAdminPanel" class="admin-panel">
+            <div class="admin-badge">Mode Admin Aktif</div>
+            <div class="admin-actions">
+                <button class="btn btn-gold" id="editBishopBtn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--navy);fill:none;stroke-width:1.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit Uskup
+      </button>
+                <button class="btn btn-danger" id="deleteBishopBtn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:1.5"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+        Hapus
+      </button>
+            </div>
+        </div>
+
+        <div class="profile-hero">
+            <div class="profile-photo-wrap" id="bishopPhotoEl"></div>
+            <div class="profile-info">
+                <div class="profile-role" id="bishopTitleEl"></div>
+                <div class="profile-name" id="bishopNameEl"></div>
+                <div class="profile-tags">
+                    <span class="tag tag-gold" id="bishopDioceseTagEl"></span>
+                </div>
+                <div class="profile-desc" id="bishopDescEl"></div>
+            </div>
+        </div>
+
+        <div class="profile-body">
+            <div class="profile-section">
+                <div class="profile-section-title">
+                    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-width="1.5"/></svg> Biografi
+                </div>
+                <div class="profile-bio" id="bishopBioEl"></div>
+            </div>
+            <div class="profile-section">
+                <div class="profile-section-title">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke-width="1.5"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Data Pribadi
+                </div>
+                <div class="facts-grid">
+                    <div class="fact-item">
+                        <div class="fact-label">Tanggal Lahir</div>
+                        <div class="fact-value" id="bishopBirthDate">-</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Tempat Lahir</div>
+                        <div class="fact-value" id="bishopBirthPlace">-</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Tahbisan Imam</div>
+                        <div class="fact-value" id="bishopOrdination">-</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Tahbisan Uskup</div>
+                        <div class="fact-value" id="bishopConsecration">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="back-btn" onclick="goToDiocese(AppState.currentCountryId, AppState.currentDiocesesId)">
+    <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Kembali ke Keuskupan
+  </button>
+    </div>
+
+    <!-- ======================================================
+     SAINT PROFILE PAGE
+     ====================================================== -->
+    <div id="saintPage" class="page">
+        <div id="saintBreadcrumb" class="breadcrumb"></div>
+
+        <div id="saintAdminPanel" class="admin-panel">
+            <div class="admin-badge">Mode Admin Aktif</div>
+            <div class="admin-actions">
+                <button class="btn btn-gold" id="editSaintBtn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--navy);fill:none;stroke-width:1.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit Orang Kudus
+      </button>
+                <button class="btn btn-danger" id="deleteSaintBtn">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:1.5"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+        Hapus
+      </button>
+            </div>
+        </div>
+
+        <div class="profile-hero">
+            <div class="profile-photo-wrap" id="saintPhotoEl"></div>
+            <div class="profile-info">
+                <div class="profile-role" id="saintRoleEl">Orang Kudus</div>
+                <div class="profile-name" id="saintNameEl"></div>
+                <div class="profile-tags">
+                    <span class="tag tag-gold" id="saintFeastTagEl"></span>
+                    <span class="tag tag-rose" id="saintPatronTagEl"></span>
+                </div>
+                <div class="profile-desc" id="saintDescEl"></div>
+            </div>
+        </div>
+
+        <div class="profile-body">
+            <div class="profile-section">
+                <div class="profile-section-title">
+                    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-width="1.5"/></svg> Biografi
+                </div>
+                <div class="profile-bio" id="saintBioEl"></div>
+            </div>
+            <div class="profile-section">
+                <div class="profile-section-title">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke-width="1.5"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Data
+                </div>
+                <div class="facts-grid">
+                    <div class="fact-item">
+                        <div class="fact-label">Tanggal Lahir</div>
+                        <div class="fact-value" id="saintBirthDate">-</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Tempat Lahir</div>
+                        <div class="fact-value" id="saintBirthPlace">-</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Tanggal Wafat</div>
+                        <div class="fact-value" id="saintDeathDate">-</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Hari Pesta</div>
+                        <div class="fact-value" id="saintFeastDay">-</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Tanggal Kanonisasi</div>
+                        <div class="fact-value" id="saintCanonization">-</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">Pelindung</div>
+                        <div class="fact-value" id="saintPatronOf">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="back-btn" onclick="goToDiocese(AppState.currentCountryId, AppState.currentDiocesesId)">
+    <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Kembali ke Keuskupan
+  </button>
+    </div>
+
+    <!-- ======================================================
+     TOAST CONTAINER
+     ====================================================== -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ======================================================
+     MODALS
+     ====================================================== -->
+
+    <!-- AUTH MODAL -->
+    <div id="authModal" class="modal-overlay">
+        <div class="modal" style="max-width:400px">
+            <div class="modal-body" style="padding:32px">
+                <div class="auth-icon">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke-width="1.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="1.5"/></svg>
+                </div>
+                <div style="text-align:center;margin-bottom:24px">
+                    <div class="modal-title">Masuk sebagai Admin</div>
+                    <div class="modal-subtitle">Akses mode admin untuk mengelola data</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password Admin</label>
+                    <input type="password" id="adminPassInput" class="form-input" placeholder="Masukkan password...">
+                </div>
+                <div class="form-actions" style="justify-content:space-between">
+                    <button class="btn btn-secondary" onclick="closeModal('authModal')">Batal</button>
+                    <button class="btn btn-primary" onclick="loginAdmin()">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Masuk
+        </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COUNTRY MODAL -->
+    <div id="countryModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="countryModalTitle">Tambah Negara</div>
+                    <div class="modal-subtitle">Isi data lengkap negara</div>
+                </div>
+                <button class="modal-close" onclick="closeModal('countryModal')">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" stroke-width="2"/><line x1="6" y1="6" x2="18" y2="18" stroke-width="2"/></svg>
+      </button>
+            </div>
+            <div class="modal-body">
+                <form id="countryForm" onsubmit="return false">
+                    <div class="form-group">
+                        <label class="form-label">Foto Negara</label>
+                        <div class="photo-upload">
+                            <svg class="photo-upload-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+                            <div class="photo-upload-text"><strong>Klik untuk upload foto</strong><br>PNG, JPG hingga 5MB</div>
+                            <input type="file" id="countryPhotoInput" accept="image/*">
+                        </div>
+                        <div class="photo-preview" id="countryPhotoPreview"><img src="" alt="preview"></div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nama Negara <span>*</span></label>
+                            <input type="text" id="cf_name" class="form-input" placeholder="cth. Indonesia">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Ibu Kota</label>
+                            <input type="text" id="cf_capital" class="form-input" placeholder="cth. Jakarta">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Benua</label>
+                            <select id="cf_continent" class="form-select">
+              <option>Asia</option>
+              <option>Eropa</option>
+              <option>Amerika</option>
+              <option>Afrika</option>
+              <option>Oseania</option>
+            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Bendera (emoji)</label>
+                            <input type="text" id="cf_flag" class="form-input" placeholder="🇮🇩">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi Singkat</label>
+                        <textarea id="cf_desc" class="form-textarea" placeholder="Deskripsi tentang komunitas Katolik di negara ini..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('countryModal')">Batal</button>
+                        <button type="button" class="btn btn-primary" onclick="saveCountry()">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIOCESE MODAL -->
+    <div id="dioceseModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="dioceseModalTitle">Tambah Keuskupan</div>
+                    <div class="modal-subtitle">Isi data keuskupan</div>
+                </div>
+                <button class="modal-close" onclick="closeModal('dioceseModal')">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" stroke-width="2"/><line x1="6" y1="6" x2="18" y2="18" stroke-width="2"/></svg>
+      </button>
+            </div>
+            <div class="modal-body">
+                <form id="dioceseForm" onsubmit="return false">
+                    <div class="form-group">
+                        <label class="form-label">Foto Keuskupan</label>
+                        <div class="photo-upload">
+                            <svg class="photo-upload-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+                            <div class="photo-upload-text"><strong>Klik untuk upload foto</strong></div>
+                            <input type="file" id="diocesePhotoInput" accept="image/*">
+                        </div>
+                        <div class="photo-preview" id="diocesePhotoPreview"><img src="" alt="preview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nama Keuskupan <span>*</span></label>
+                        <input type="text" id="df_name" class="form-input" placeholder="cth. Keuskupan Agung Jakarta">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ritus</label>
+                        <select id="df_rite" class="form-select">
+            <option>Latin</option>
+            <option>Maronit</option>
+            <option>Koptik</option>
+            <option>Yunani-Katolik</option>
+            <option>Siria</option>
+          </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi</label>
+                        <textarea id="df_desc" class="form-textarea" placeholder="Sejarah dan keterangan keuskupan..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('dioceseModal')">Batal</button>
+                        <button type="button" class="btn btn-primary" onclick="saveDiocese()">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- BISHOP MODAL -->
+    <div id="bishopModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="bishopModalTitle">Tambah Uskup</div>
+                    <div class="modal-subtitle">Isi data uskup</div>
+                </div>
+                <button class="modal-close" onclick="closeModal('bishopModal')">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" stroke-width="2"/><line x1="6" y1="6" x2="18" y2="18" stroke-width="2"/></svg>
+      </button>
+            </div>
+            <div class="modal-body">
+                <form id="bishopForm" onsubmit="return false">
+                    <div class="form-group">
+                        <label class="form-label">Foto Uskup</label>
+                        <div class="photo-upload">
+                            <svg class="photo-upload-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+                            <div class="photo-upload-text"><strong>Klik untuk upload foto</strong></div>
+                            <input type="file" id="bishopPhotoInput" accept="image/*">
+                        </div>
+                        <div class="photo-preview" id="bishopPhotoPreview"><img src="" alt="preview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nama Lengkap <span>*</span></label>
+                        <input type="text" id="bf_name" class="form-input" placeholder="cth. Mgr. Ignatius Suharyo">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Gelar / Jabatan</label>
+                        <select id="bf_title" class="form-select">
+            <option>Uskup</option>
+            <option>Uskup Agung</option>
+            <option>Uskup Pembantu</option>
+            <option>Kardinal-Uskup</option>
+            <option>Kardinal-Uskup Agung</option>
+            <option>Paus / Uskup Roma</option>
+          </select>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Lahir</label>
+                            <input type="text" id="bf_birthDate" class="form-input" placeholder="cth. 9 Juni 1950">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tempat Lahir</label>
+                            <input type="text" id="bf_birthPlace" class="form-input" placeholder="cth. Yogyakarta">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Tahbisan Imam</label>
+                            <input type="text" id="bf_ordination" class="form-input" placeholder="cth. 1976">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tahbisan Uskup</label>
+                            <input type="text" id="bf_consecration" class="form-input" placeholder="cth. 2010">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi Singkat</label>
+                        <input type="text" id="bf_desc" class="form-input" placeholder="Keterangan singkat...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Biografi Lengkap</label>
+                        <textarea id="bf_bio" class="form-textarea" style="min-height:120px" placeholder="Riwayat hidup dan pelayanan..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('bishopModal')">Batal</button>
+                        <button type="button" class="btn btn-primary" onclick="saveBishop()">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAINT MODAL -->
+    <div id="saintModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="saintModalTitle">Tambah Orang Kudus</div>
+                    <div class="modal-subtitle">Isi data orang kudus</div>
+                </div>
+                <button class="modal-close" onclick="closeModal('saintModal')">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" stroke-width="2"/><line x1="6" y1="6" x2="18" y2="18" stroke-width="2"/></svg>
+      </button>
+            </div>
+            <div class="modal-body">
+                <form id="saintForm" onsubmit="return false">
+                    <div class="form-group">
+                        <label class="form-label">Foto Orang Kudus</label>
+                        <div class="photo-upload">
+                            <svg class="photo-upload-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+                            <div class="photo-upload-text"><strong>Klik untuk upload foto</strong></div>
+                            <input type="file" id="saintPhotoInput" accept="image/*">
+                        </div>
+                        <div class="photo-preview" id="saintPhotoPreview"><img src="" alt="preview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nama <span>*</span></label>
+                        <input type="text" id="sf_name" class="form-input" placeholder="cth. Santa Theresia dari Lisieux">
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Hari Pesta</label>
+                            <input type="text" id="sf_feastDay" class="form-input" placeholder="cth. 1 Oktober">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Kanonisasi</label>
+                            <input type="text" id="sf_canonization" class="form-input" placeholder="cth. 1925">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Pelindung</label>
+                        <input type="text" id="sf_patronOf" class="form-input" placeholder="cth. Para misionaris, Prancis">
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Lahir</label>
+                            <input type="text" id="sf_birthDate" class="form-input" placeholder="cth. 2 Januari 1873">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tempat Lahir</label>
+                            <input type="text" id="sf_birthPlace" class="form-input" placeholder="cth. Prancis">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tanggal Wafat</label>
+                        <input type="text" id="sf_deathDate" class="form-input" placeholder="cth. 30 September 1897">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi Singkat</label>
+                        <input type="text" id="sf_desc" class="form-input" placeholder="Keterangan singkat...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Biografi Lengkap</label>
+                        <textarea id="sf_bio" class="form-textarea" style="min-height:120px" placeholder="Riwayat hidup dan kesaksian iman..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('saintModal')">Batal</button>
+                        <button type="button" class="btn btn-primary" onclick="saveSaint()">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================
+     SCRIPTS
+     ====================================================== -->
+    <script src="Models.js"></script>
+    <script src="Database.js"></script>
+    <script src="App.js"></script>
+
+    <!-- Show admin home add button when admin -->
+    <script>
+        // Watch admin state for home add button
+        const _origLogin = window.loginAdmin;
+        window.loginAdmin = function() {
+            _origLogin && _origLogin();
+            setTimeout(() => {
+                const btn = document.getElementById("homeAddCountryBtn");
+                if (btn) btn.style.display = AppState.isAdmin ? "inline-flex" : "none";
+            }, 100);
+        };
+        const _origLogout = window.logoutAdmin;
+        window.logoutAdmin = function() {
+            _origLogout && _origLogout();
+            const btn = document.getElementById("homeAddCountryBtn");
+            if (btn) btn.style.display = "none";
+        };
+    </script>
+
+</body>
+
+</html>
